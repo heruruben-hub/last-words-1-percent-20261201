@@ -13,12 +13,22 @@ LINE = (
 )
 
 
-def main() -> None:
+def entry_line() -> str:
+    """Return the phone's final one-liner, checked against the gate.
+
+    The gate requires UTF-8 text of 1 to 200 characters, not only
+    white space, on a single line.
+    """
     assert 1 <= len(LINE) <= 200, "entry line must be 1-200 characters"
+    assert LINE.strip(), "entry line must not be only white space"
     assert "\n" not in LINE, "entry must be a single line"
+    return LINE
+
+
+def main() -> None:
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8", newline="") as f:
-        f.write(LINE)
+        f.write(entry_line())
 
 
 if __name__ == "__main__":
